@@ -1,0 +1,10 @@
+
+        /* CSS tự viết thêm để căn chỉnh khoảng cách nhẹ nhàng */
+        body { 
+            padding-top: 70px; /* Đẩy nội dung trang web xuống 70px để không bị thanh Menu che mất */
+        }
+        .phan-bai-tap { 
+            padding: 50px 0; /* Tạo khoảng cách trống trên/dưới cho mỗi phần bài tập nhìn đỡ dính nhau */
+            border-bottom: 2px solid #dee2e6; /* Đường gạch ngang màu xám nhạt để phân chia các phần */
+        }
+    

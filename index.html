@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề tài 12 Dự Án Khởi Nghiệp</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container"> 
+            <a class="navbar-brand" href="#">Menu Bài Làm:</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="#trang-chu">1. Trang Chủ</a>
+                <a class="nav-link" href="#trang-quan-ly">2. Trang Quản Lý</a>
+                <a class="nav-link" href="#trang-debug">3. Trang Debug</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="trang-chu" class="container phan-bai-tap">
+        
+        <div class="p-1 mb-4 bg-light rounded-3 border text-center">
+            <h1 class="display-5 fw-bold text-success"">TẦM NHÌN KHỞI NGHIỆP</h1> 
+            <p class="fs-4 text-muted">Sáng tạo giá trị mới, ứng dụng công nghệ thực tế để giải quyết các vấn đề nhức nhối của xã hội.</p>
+        </div>
+
+        <h3 class="mb-3 text-secondary">Các Ý Tưởng Đột Phá</h3>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="img/ai-giaoduc.jpg" class="card-img-top mb-3" alt="Ảnh minh họa AI giáo dục">
+                    <div class="card-body"> 
+                        <h5 class="card-title text-primary">Ý tưởng 1: AI cho Giáo dục</h5>
+                        <p class="card-text">Xây dựng hệ thống trợ lý ảo hỗ trợ sinh viên ôn thi các môn đại cương hiệu quả hơn.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-primary">
+                    <img src="img/anh.jpg" class="card-img-top" alt="Ảnh hoạt động nhóm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Ý tưởng 2: Kinh Doanh Thực Chiến</h5>
+                        <p class="card-text">Hình ảnh minh chứng em tham gia làm việc nhóm, khảo sát thị trường và bán hàng thực tế.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm">
+                    <img src="img/song-xanh.jpg" class="card-img-top mb-3" alt="Ảnh minh họa sống xanh">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Ý tưởng 3: Sống Xanh</h5>
+                        <p class="card-text">Ứng dụng thu gom và tái chế rác thải nhựa, đổi lấy điểm thưởng tiêu dùng cho sinh viên.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="trang-quan-ly" class="container phan-bai-tap">
+        <h2 class="text-center text-primary mb-4">Trang Quản Lý Dự Án</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="p-4 border rounded bg-light"> 
+                    <h4 class="mb-3">Form Nhập Ý Tưởng</h4>
+                    
+                    <form id="formKhoiNghiep">
+                        <div class="mb-3">
+                            <label class="form-label">Tên ý tưởng:</label>
+                            <input type="text" id="txtTen" class="form-control" required placeholder="Nhập tên ý tưởng...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Lĩnh vực:</label>
+                            <select id="txtLinhVuc" class="form-select" required onchange="kiemTraLinhVucKhac()">
+                                <option value="" disabled selected>-- Chọn lĩnh vực --</option>
+                                <option value="Kinh doanh">Kinh doanh</option>
+                                <option value="Công nghệ - AI">Công nghệ - AI</option>
+                                <option value="Giáo dục">Giáo dục</option>
+                                <option value="Khác">Khác...</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3" id="oLinhVucKhac" style="display: none;">
+                            <label class="form-label text-danger">Vui lòng điền lĩnh vực khác:</label>
+                            <input type="text" id="txtLinhVucKhac" class="form-control" placeholder="Nhập lĩnh vực của cậu...">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ngân sách dự kiến (Triệu VNĐ):</label>
+                            <input type="number" id="txtNganSach" class="form-control" required placeholder="Ví dụ: 10, 20...">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">Thêm Vào Bảng</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <h4 class="mb-3">Danh Sách Ý Tưởng Đã Nhập</h4>
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark"> 
+                        <tr>
+                            <th>Tên Ý Tưởng</th>
+                            <th>Lĩnh Vực</th>
+                            <th>Ngân Sách Dự Kiến</th>
+                        </tr>
+                    </thead>
+                    <tbody id="danhSachDuAn"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="trang-debug" class="container phan-bai-tap mb-5">
+        <h2 class="text-danger mb-3">Trang Debug Lỗi Code</h2>
+        
+        <div class="bg-warning p-3 rounded mb-3 text-dark">
+            <strong>Mã gốc bị lỗi từ đề bài:</strong>
+            <pre class="mb-0 mt-2">
+function updateClock() {
+    let now = new Date();
+    let timeStr = now.getHours + ":" + now.getMinutes + ":" + now.getSeconds;
+    document.getElementById("clock").innerHTML = timeStr;
+}
+setIntervalupdateClock, 1000;</pre>
+        </div>
+
+        <div class="card p-4 text-center my-4 bg-dark text-white" style="max-width: 400px; margin: 0 auto;">
+            <h5>ĐỒNG HỒ SAU KHI SỬA LỖI:</h5>
+            <div id="clock" class="display-4 fw-bold text-warning">00:00:00</div>
+        </div>
+
+        <div class="bg-light p-3 border rounded">
+            <h5>Giải thích các lỗi sai đã tìm thấy:</h5>
+            <ul>
+                <li><strong>Lỗi 1:</strong> Các hàm thiếu cặp dấu ngoặc tròn <code>()</code>. Sửa thành: <code>now.getHours()</code>, <code>now.getMinutes()</code>, <code>now.getSeconds()</code>.</li>
+                <li><strong>Lỗi 2:</strong> Hàm <code>setInterval</code> chỉ truyền tên hàm tham chiếu. Sửa thành: <code>setInterval(updateClock, 1000);</code> (bỏ dấu ngoặc tròn).</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
